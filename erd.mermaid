@@ -1,0 +1,24 @@
+erDiagram
+    USERS ||--o{ TODOS : owns
+    USERS ||--o{ IDEMPOTENCY_KEYS : sends
+    USERS {
+        uuid id PK
+        string username UK
+        timestamptz created_at
+    }
+    TODOS {
+        uuid id PK
+        uuid user_id FK
+        string title
+        string description
+        string status
+        date due_date
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    IDEMPOTENCY_KEYS {
+        uuid user_id PK, FK
+        uuid idem_key PK
+        uuid todo_id
+        timestamptz created_at
+    }
