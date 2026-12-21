@@ -1,0 +1,7 @@
+install and run docker from powershell winget install -e --id Docker.DockerDesktop
+open powershell in DDB folder, not App folder
+in powershell 
+1- venv\Scripts\activate
+2- uvicorn app.main:app --reload
+
+IN BROWSER http://localhost:8000/docs
